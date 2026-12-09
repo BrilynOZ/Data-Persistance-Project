@@ -45,7 +45,9 @@ public class MainManager : MonoBehaviour
     void Start()
     {
         int bestScore = PlayerPrefs.GetInt("BestScore", 0);
-        BestScoreText.text = "Best Score: " + bestScore;
+        string bestScoreName = PlayerPrefs.GetString("BestScoreName", "Name");
+
+        BestScoreText.text = "Best Score : " + bestScoreName + " : " + bestScore;
 
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
@@ -97,10 +99,14 @@ public class MainManager : MonoBehaviour
         if (m_Points > bestScore)
         {
             bestScore = m_Points;
+
+            string playerName = PlayerPrefs.GetString("PlayerName", "Name");
+
             PlayerPrefs.SetInt("BestScore", bestScore);
+            PlayerPrefs.SetString("BestScoreName", playerName);
             PlayerPrefs.Save();
 
-            BestScoreText.text = "Best Score: " + bestScore;
+            BestScoreText.text = "Best Score : " + playerName + " : " + bestScore;
         }
     }
 

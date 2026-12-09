@@ -9,7 +9,16 @@ public class StartMenu : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void StartGame()
     {
-        PlayerPrefs.SetString("PlayerName", nameInput.text);
+        string playerName = nameInput.text.Trim();
+
+        if (string.IsNullOrEmpty(playerName))
+        {
+            playerName = "Name";
+        }
+
+        PlayerPrefs.SetString("PlayerName", playerName);
+        PlayerPrefs.Save();
+
         SceneManager.LoadScene("Main");
     }
 
